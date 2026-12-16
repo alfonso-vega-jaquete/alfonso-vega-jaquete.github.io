@@ -10,8 +10,8 @@ Plain HTML and CSS, no framework and no build step. Edit a file, commit, and the
 |---|---|
 | `index.html` | Home: intro, selected work, about, skills, contact |
 | `work/*.html` | One page per case study |
-| `assets/style.css` | All styles, light and dark |
-| `assets/site.js` | Draws the line chart on the thesis page. Other charts are plain HTML |
+| `assets/style.css` | All styles. Colors sit at the top: light values in `:root`, dark values in the `prefers-color-scheme: dark` block right under it. Change a color in both |
+| `assets/site.js` | Draws the line charts on the thesis and September 11 pages from the JSON block at the bottom of each page (optional keys: `labels`, `ticks`, `unit`, `band`, `gap`). Other charts are plain HTML |
 | `assets/alfonso.jpg` | Portrait, 320×400 |
 | `assets/og-card.jpg` | Preview image for LinkedIn and other link previews |
 | `Alfonso-Vega-de-Seoane-CV.pdf` | Public CV (no phone number) |
