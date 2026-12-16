@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five traveler segments for a European travel launch · Alfonso Vega de Seoane</title>
+<meta name="description" content="PCA and K-Means on 5,454 travelers' attraction ratings: five stable segments, two of them two thirds of the market, turned into a package launch plan.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://alfonso-vega-jaquete.github.io/work/traveler-segments.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Five traveler segments, and the two European packages worth launching first">
+<meta property="og:description" content="Segmentation built to survive resampling, near-duplicate users and held-out travelers. Case study by Alfonso Vega de Seoane.">
+<meta property="og:url" content="https://alfonso-vega-jaquete.github.io/work/traveler-segments.html">
+<meta property="og:image" content="https://alfonso-vega-jaquete.github.io/assets/og-card.jpg">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="case-page">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Alfonso Vega de Seoane</a><span aria-hidden="true">/</span><a href="../index.html#work">Selected work</a></nav>
+<main id="main">
+<article>
+<h1>Five traveler segments, and the two European packages worth launching first</h1>
+<p class="lede">We grouped 5,454 Google reviewers by how they rated 24 kinds of European attractions. Five segments emerged, and two of them, Culture &amp; Outdoors and City Leisure, hold about two thirds of travelers. Four of the five come back almost unchanged when the analysis is rerun on different subsets, so we recommended two flagship packages, two low-cost pilots and a demand test for the last segment.</p>
+
+<dl class="glance">
+  <dt>Context</dt><dd>Advanced Machine Learning and AI, Georgetown MSBA, December 2026. Course dataset of 2018 Google reviews: average ratings of 24 attraction types for 5,455 users.</dd>
+  <dt>Team</dt><dd>Ananya Sayani, Andre Pizarro, Marzia Fahimi, Sheng Chi Lin and me</dd>
+  <dt>Methods</dt><dd>PCA, t-SNE and UMAP; K-Means with Ward and HDBSCAN cross-checks; a block train/test split; resampling stability and a no-segment benchmark; a decision-tree quiz</dd>
+  <dt>Tools</dt><dd>Python (pandas, scikit-learn, umap-learn)</dd>
+  <dt>Delivered</dt><dd>A report for the marketing and product teams with a ranked launch plan</dd>
+</dl>
+
+<h2>Problem</h2>
+<p>Travelbiz, an American online travel company, wanted to sell European packages. A package with a bit of everything gives no one a strong reason to book, and too many tailored ones cost too much. The question was how few packages could still serve distinct travelers, and how to position and target each one.</p>
+
+<h2>Approach</h2>
+<p>Two quirks in the data shaped everything. A rating of zero meant "not rated" rather than a low score: 4.1% of ratings were zero and none fell between zero and the 0.5 floor. And 44% of users had an almost identical twin a few rows away, so a random train/test split would have put a twin of 39% of test users in the training set. We built the segments on 80% of users and tested them on the other 20%, splitting by blocks of 50 neighboring users, which cut that to 16%.</p>
+<p>PCA mapped the main contrasts in taste, and t-SNE and UMAP showed one continuous landscape rather than separate islands, so the segments are centers of broad regions. K-Means then grouped travelers. The usual scores didn't pick a number of segments, so three tests decided: five segments separate the data better than a benchmark with the same rating patterns but no segments (0.144 against 0.084), they stay stable across 100 resamples, and with four or fewer, pool-and-gym fans merge with heritage travelers, two groups one package can't serve.</p>
+
+<h2>Result</h2>
+<figure>
+  <p class="fig-title">Five segments, and their sizes hold on travelers the model never saw</p>
+  <p class="fig-sub">Share of reviewers in each segment, %, with each segment's favorite attractions</p>
+  <ul class="legend">
+    <li><span class="key k-s1" aria-hidden="true"></span>Built on 80% of reviewers</li>
+    <li><span class="key k-ctx" aria-hidden="true"></span>20% held out</li>
+  </ul>
+  <div class="gbars" style="--max:40">
+    <div class="group"><p class="gname">Culture &amp; Outdoors: theatres, parks</p>
+      <div class="row base"><span class="bar s1" style="--v:33.7"></span><span class="val" style="--v:33.7"><span class="sr">Built on 80% of reviewers: </span>34%</span></div>
+      <div class="row base"><span class="bar ctx" style="--v:37.3"></span><span class="val soft" style="--v:37.3"><span class="sr">20% held out: </span>37%</span></div>
+    </div>
+    <div class="group"><p class="gname">City Leisure: restaurants, shopping, bars</p>
+      <div class="row base"><span class="bar s1" style="--v:33.3"></span><span class="val" style="--v:33.3"><span class="sr">Built on 80% of reviewers: </span>33%</span></div>
+      <div class="row base"><span class="bar ctx" style="--v:34.2"></span><span class="val soft" style="--v:34.2"><span class="sr">20% held out: </span>34%</span></div>
+    </div>
+    <div class="group"><p class="gname">Heritage &amp; Slow Travel: churches, gardens, viewpoints</p>
+      <div class="row base"><span class="bar s1" style="--v:16.4"></span><span class="val" style="--v:16.4"><span class="sr">Built on 80% of reviewers: </span>16%</span></div>
+      <div class="row base"><span class="bar ctx" style="--v:16.7"></span><span class="val soft" style="--v:16.7"><span class="sr">20% held out: </span>17%</span></div>
+    </div>
+    <div class="group"><p class="gname">Quick Food &amp; Stays: juice bars, hotels</p>
+      <div class="row base"><span class="bar s1" style="--v:11.6"></span><span class="val" style="--v:11.6"><span class="sr">Built on 80% of reviewers: </span>12%</span></div>
+      <div class="row base"><span class="bar ctx" style="--v:7.8"></span><span class="val soft" style="--v:7.8"><span class="sr">20% held out: </span>8%</span></div>
+    </div>
+    <div class="group"><p class="gname">Active Leisure: pools, gyms</p>
+      <div class="row base"><span class="bar s1" style="--v:5.0"></span><span class="val" style="--v:5.0"><span class="sr">Built on 80% of reviewers: </span>5%</span></div>
+      <div class="row base"><span class="bar ctx" style="--v:3.9"></span><span class="val soft" style="--v:3.9"><span class="sr">20% held out: </span>4%</span></div>
+    </div>
+  </div>
+  <figcaption>K-Means with five segments. Heritage &amp; Slow Travel is 16% of all reviewers but 24% of those who rated every category, so its true size lies in that range.
+  <details class="numbers"><summary>Show the numbers</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table: segment shares among reviewers used to build the segments and held-out reviewers"><table>
+      <thead><tr><th scope="col">Segment</th><th scope="col">Built on 80% (4,355)</th><th scope="col">Held out 20% (1,099)</th></tr></thead>
+      <tbody>
+        <tr><td>Culture &amp; Outdoors</td><td>33.7%</td><td>37.3%</td></tr>
+        <tr><td>City Leisure</td><td>33.3%</td><td>34.2%</td></tr>
+        <tr><td>Heritage &amp; Slow Travel</td><td>16.4%</td><td>16.7%</td></tr>
+        <tr><td>Quick Food &amp; Stays</td><td>11.6%</td><td>7.8%</td></tr>
+        <tr><td>Active Leisure</td><td>5.0%</td><td>3.9%</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  </figcaption>
+</figure>
+<p>Most segments have one headline attraction. 60% of Culture &amp; Outdoors give theatres 5 stars, against 3% of other travelers; 94% of Quick Food &amp; Stays give juice bars 5 stars; and 76% of Active Leisure give pools 5 stars, against under 1% of everyone else. Heritage &amp; Slow Travel likes churches, gardens and viewpoints but rates nothing highly. The borders are soft: one traveler in six sits almost as close to a second segment as to their own, so each package leads with its segment's favorites and offers the neighboring segment's highlight as an add-on.</p>
+<p>We recommended launching two flagships, a culture-and-parks trip and a food-and-city trip; piloting the two small but focused segments on small budgets; testing demand before building a heritage trip; targeting ads by interest, since the data says what people enjoy but not who they are; and a website quiz of at most four questions that matches the full model for 76% to 87% of travelers.</p>
+
+<h2>Robustness and limits</h2>
+<p>Across 100 resamples, four segments overlap 90% to 92% with the original and Active Leisure 83%. Other treatments of the blanks, removing near-duplicates or adjusting for how generously people rate all give the same segments (agreement 0.87 to 0.99, where 1 is identical). The one choice that matters is scaling: without it Active Leisure disappears, which is why we present it as a niche.</p>
+<p>The limits are in the data. It shows what people enjoyed, not who they are, what they spend or whether they would buy, and the reviewers are 2018 Google users rather than Travelbiz's American customers. Near-duplicate users also make the results look somewhat more certain than they are; the block split reduces this but can't remove it.</p>
+
+<h2>What I would do differently</h2>
+<p>Get closer to buyers. Quiz answers, bookings and a short pricing survey would let Travelbiz segment its own customers and see what each segment actually pays for, which enjoyment ratings can't show.</p>
+</article>
+</main>
+<nav class="next" aria-label="Back to all work">More work<br><a href="../index.html#work">Back to selected work</a></nav>
+<footer>© 2026 Alfonso Vega de Seoane · <a href="../index.html#contact">Contact</a></footer>
+</div>
+</body>
+</html>
